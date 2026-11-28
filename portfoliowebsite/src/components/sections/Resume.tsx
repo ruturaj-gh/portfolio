@@ -1,50 +1,81 @@
-// src/components/sections/Resume.tsx
 'use client';
 
 import { motion } from 'framer-motion';
-import Button from '../ui/Button';
-import { FaDownload } from 'react-icons/fa';
+
+const skillGroups = [
+  { label: '01 / Build', skills: 'TypeScript · Next.js · React · Node.js · Fastify' },
+  { label: '02 / Data & AI', skills: 'PostgreSQL · Prisma · Ollama · REST APIs' },
+  { label: '03 / Delivery', skills: 'Docker · GitHub Actions · Jenkins · Argo CD · Linux' },
+];
 
 export default function Resume() {
   const resumePdfUrl = process.env.NEXT_PUBLIC_RESUME_PDF_URL || '/your_resume.pdf';
 
   return (
-    <section id="resume" className="py-20 md:py-28 bg-gray-900 text-white relative z-10">
-      <div className="container mx-auto px-4 max-w-4xl text-center">
-        <motion.h2
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
-          className="text-4xl font-bold mb-8 bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-green-400"
-        >
-          My Resume
-        </motion.h2>
+    <>
+      <section className="toolkit-section section-pad" aria-labelledby="toolkit-title">
+        <div className="page-width toolkit-grid">
+          <div className="toolkit-intro">
+            <span className="eyebrow">03 / Technical toolkit</span>
+            <h2 className="toolkit-heading" id="toolkit-title">
+              The right tools.
+              <br />
+              The whole stack.
+            </h2>
+            <span className="stat-label">From first interaction to the last deployment.</span>
+          </div>
+          {skillGroups.map((group) => (
+            <div className="toolkit-group" key={group.label}>
+              <h3>{group.label}</h3>
+              <p>{group.skills}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-lg text-gray-300 mb-10 max-w-2xl mx-auto"
-        >
-          Feel free to download my full resume to learn more about my skills, experience, and education.
-        </motion.p>
+      <section id="about" className="about-section section-pad">
+        <div className="page-width">
+          <motion.div
+            className="section-intro-row about-heading"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div>
+              <span className="eyebrow">04 / A little context</span>
+              <h2 className="section-heading">
+                Curiosity, backed
+                <br />
+                <span className="serif-accent">by engineering.</span>
+              </h2>
+            </div>
+            <p className="section-intro-copy about-copy">
+              Software engineer with 2.5+ years of experience building scalable full-stack
+              applications, backend services, and AI-powered developer infrastructure. Focused on
+              reliable systems, engineering automation, and performance.
+            </p>
+          </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          <a href={resumePdfUrl} target="_blank" rel="noopener noreferrer" download="Ruturaj_Ghumkar_Resume.pdf">
-            <Button variant="primary" size="lg" className="flex items-center justify-center mx-auto space-x-3">
-              <FaDownload size={24} />
-              <span>Download Resume (PDF)</span>
-            </Button>
+          <div className="about-detail-grid">
+            <div className="about-details">
+              <h3>Education</h3>
+              <p><strong>Bachelor of Engineering in Information Technology</strong></p>
+              <p>Dr. D. Y. Patil Institute of Technology · Pimpri, Pune</p>
+              <p>February 2021 — February 2024</p>
+            </div>
+            <div className="about-details">
+              <h3>Training / Workshop</h3>
+              <p><strong>CloudIops Azure training</strong></p>
+              <p>Azure Identity, Security &amp; Operations · October 2025</p>
+              <p>Instructor-led workshop aligned with SC-900 and AZ-104 fundamentals.</p>
+            </div>
+          </div>
+          <a className="resume-link" href={resumePdfUrl} target="_blank" rel="noopener noreferrer">
+            View my resume <span aria-hidden="true">↗</span>
           </a>
-        </motion.div>
-      </div>
-    </section>
+        </div>
+      </section>
+    </>
   );
 }

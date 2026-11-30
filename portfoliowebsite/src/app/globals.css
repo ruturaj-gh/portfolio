@@ -826,6 +826,7 @@ a {
     position: absolute;
     inset: 64px 0 auto;
     display: none;
+    justify-self: stretch;
     align-items: stretch;
     gap: 0;
     border-bottom: 1px solid var(--line);

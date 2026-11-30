@@ -8,6 +8,7 @@ const projects = [
     number: '01',
     category: '2023–2024 · Interactive experience',
     title: 'Matter Aera Configurator',
+    repository: 'https://github.com/ruturaj-gh/visualizerbackup',
     image: '/projects/matter-aera-configurator.png',
     alt: 'Electric motorcycle displayed inside a product configurator',
     description:
@@ -18,6 +19,7 @@ const projects = [
     number: '02',
     category: 'Storage monitoring',
     title: 'Change Detective',
+    repository: 'https://github.com/ruturaj-gh/Change-Detective',
     image: '/projects/change-detective-dashboard.png',
     alt: 'Change Detective storage-monitoring dashboard',
     description:
@@ -52,8 +54,11 @@ export default function Projects() {
         </motion.div>
 
         {projects.map((project, index) => (
-          <motion.article
+          <motion.a
             className={`project-card${index === 1 ? ' project-card-secondary' : ''}`}
+            href={project.repository}
+            target="_blank"
+            rel="noopener noreferrer"
             key={project.number}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -79,7 +84,7 @@ export default function Projects() {
                 </div>
               </div>
             </div>
-          </motion.article>
+          </motion.a>
         ))}
       </div>
     </section>

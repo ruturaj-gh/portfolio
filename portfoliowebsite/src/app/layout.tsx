@@ -10,6 +10,9 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-geist-sans' });
 export const metadata: Metadata = {
   title: 'Ruturaj Ghumkar — Software Engineer',
   description: 'Ruturaj Ghumkar is a software engineer building scalable full-stack applications, backend services, and AI-powered developer infrastructure.',
+  icons: {
+    icon: '/icon.svg',
+  },
   keywords: ['Ruturaj Ghumkar', 'Software Engineer', 'Portfolio', 'TypeScript', 'Next.js', 'React', 'Node.js', 'PostgreSQL'],
   openGraph: {
     title: 'Ruturaj Ghumkar — Software Engineer',
